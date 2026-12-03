@@ -265,6 +265,7 @@ A blind device (that was asigned to variable 'blind_1') has the following method
 | "blind_1.limit_status"    | string     | Return the current status of the limit detection of the blind from LimitStatus enum |
 | "blind_1.position"        | int        | Return the current position of the blind in % (0-100)                               |
 | "blind_1.angle"           | int        | Return the current angle of the blind 0-180                                         |
+| "blind_1.max_angle"       | int        | Return the physical rotation range of the slats in degrees (90 or 180)              |
 | "blind_1.battery_voltage" | double     | Return the current battery voltage of the blind in V                                |
 | "blind_1.battery_level"   | double     | Return the current battery level of the blind in %                                  |
 | "blind_1.is_charging"     | boolean    | Return if the blind is currently charging its battery                               |
@@ -309,6 +310,7 @@ The TDBU device (that was asigned to variable 'blind_1') has the following metho
 | "blind_1.scaled_position" | {"T": double, "B": double, "C": double} | Return the current position of the blind, scaled to the alowed space in which it can move, in % (0-100) |
 | "blind_1.width"           | int                                     | Return the area that is covered by the blind in % (0-100)                                               |
 | "blind_1.angle"           | {"T": int, "B": int}                    | Return the current angle of the blind 0-180                                                             |
+| "blind_1.max_angle"       | int                                     | Return the physical rotation range of the slats in degrees (90 or 180)                                  |
 | "blind_1.battery_voltage" | {"T": double, "B": double}              | Return the current battery voltage of the blind in V                                                    |
 | "blind_1.battery_level"   | {"T": double, "B": double}              | Return the current battery level of the blind in %                                                      |
 | "blind_1.is_charging"     | boolean                                 | Return if the blind is currently charging its battery                                                   |

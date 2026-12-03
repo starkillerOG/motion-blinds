@@ -1619,6 +1619,16 @@ class MotionBlind:
         return self._angle
 
     @property
+    def max_angle(self):
+        """
+        Return the physical rotation range of the slats of the blind in degrees (90 or 180).
+
+        The angle property and Set_angle are always scaled to 0-180,
+        an angle of 180 corresponds to a physical rotation of max_angle degrees.
+        """
+        return self._max_angle
+
+    @property
     def battery_voltage(self):
         """Return the current battery voltage of the blind in V."""
         return self._battery_voltage
