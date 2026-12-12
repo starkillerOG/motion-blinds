@@ -10,6 +10,7 @@ import socket
 import json
 import re
 import struct
+import sys
 import datetime
 from typing import Union
 from enum import IntEnum
@@ -204,7 +205,13 @@ class MotionCommunication:
                 mreq,
             )
 
-        udp_socket.bind((interface if bind_interface else "", UDP_PORT_RECEIVE))
+        # On Linux (and other POSIX systems) a UDP socket bound to a unicast address only
+        # receives datagrams addressed to that unicast address, so it never sees the multicast
+        # pushes even though IP_ADD_MEMBERSHIP above joined the group on that interface. Bind
+        # to all addresses there and let the membership select the interface. Windows keeps
+        # the existing interface bind.
+        bind_address = interface if bind_interface and sys.platform == "win32" else ""
+        udp_socket.bind((bind_address, UDP_PORT_RECEIVE))
 
         return udp_socket
 
