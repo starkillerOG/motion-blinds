@@ -1755,7 +1755,9 @@ class MotionTopDownBottomUp(MotionBlind):
                     "B": self._calculate_battery_level(self._battery_voltage["B"]),
                 }
                 if self._voltage_mode != VoltageMode.AC and (
-                    self._battery_level["T"] >= 200.0
+                    self._battery_level["T"] is None
+                    or self._battery_level["B"] is None
+                    or self._battery_level["T"] >= 200.0
                     or self._battery_level["B"] >= 200.0
                     or self._battery_voltage["T"] <= 0.0
                     or self._battery_voltage["B"] <= 0.0
