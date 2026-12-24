@@ -149,6 +149,13 @@ def log_hide(message):
     return mess_copy
 
 
+def parse_message(data):
+    """Parse a JSON message from a gateway, tolerating invalid UTF-8 bytes."""
+    if isinstance(data, (bytes, bytearray)):
+        data = data.decode("utf-8", errors="replace")
+    return json.loads(data)
+
+
 class MotionCommunication:
     """Communication class for Motion Gateways."""
 
@@ -242,7 +249,7 @@ class MotionDiscovery(MotionCommunication):
 
             try:
                 data, (ip, _) = self._mcastsocket.recvfrom(SOCKET_BUFSIZE)
-                response = json.loads(data)
+                response = parse_message(data)
 
                 # check msgType
                 msgType = response.get("msgType")
@@ -306,7 +313,7 @@ class MotionMulticast(MotionCommunication):
             except socket.timeout:
                 continue
             try:
-                message = json.loads(data)
+                message = parse_message(data)
 
                 if ip_add not in self._registered_callbacks:
                     _LOGGER.info("Unknown motion gateway ip %s", ip_add)
@@ -499,7 +506,7 @@ class MotionGateway(MotionCommunication):
                             len(single_data),
                             int(0.9 * MAX_RESPONSE_LENGTH),
                             log_hide(message),
-                            log_hide(json.loads(single_data)),
+                            log_hide(parse_message(single_data)),
                         )
                         break
 
@@ -541,7 +548,7 @@ class MotionGateway(MotionCommunication):
 
         responses = []
         for d in data:
-            responses.append(json.loads(d))
+            responses.append(parse_message(d))
 
         for response in responses:
             if _LOGGER.isEnabledFor(logging.DEBUG):
@@ -1061,7 +1068,7 @@ class MotionBlind:
         while True:
             try:
                 mcast_data, (ip, _) = mcast_socket.recvfrom(SOCKET_BUFSIZE)
-                mcast_response = json.loads(mcast_data)
+                mcast_response = parse_message(mcast_data)
 
                 # check ip
                 if ip != self._gateway._ip:
